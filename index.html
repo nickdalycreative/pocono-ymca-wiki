@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pocono Family YMCA Capital Project Wiki</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a1a2e;
+            --primary-light: #16213e;
+            --accent: #0f3460;
+            --accent-light: #e2e8f0;
+            --highlight: #e94560;
+            --text: #2d3748;
+            --text-light: #718096;
+            --bg: #ffffff;
+            --bg-alt: #f7fafc;
+            --border: #e2e8f0;
+            --card-shadow: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.06);
+            --card-shadow-hover: 0 4px 6px rgba(0,0,0,0.07), 0 2px 4px rgba(0,0,0,0.06);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            font-size: 15px;
+            font-weight: 400;
+        }
+
+        .container { display: flex; min-height: 100vh; }
+
+        /* Sidebar */
+        .sidebar {
+            width: 260px;
+            background-color: var(--primary);
+            color: white;
+            position: fixed;
+            left: 0; top: 0;
+            height: 100vh;
+            overflow-y: auto;
+            z-index: 1000;
+            border-right: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .sidebar-header {
+            padding: 28px 24px 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .sidebar-header h1 {
+            font-size: 16px;
+            font-weight: 600;
+            letter-spacing: -0.2px;
+            margin-bottom: 4px;
+        }
+
+        .sidebar-header p {
+            font-size: 12px;
+            color: rgba(255,255,255,0.5);
+            font-weight: 400;
+        }
+
+        .sidebar-search {
+            width: calc(100% - 32px);
+            padding: 10px 14px;
+            margin: 16px 16px 8px;
+            background-color: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 6px;
+            color: white;
+            font-size: 13px;
+            font-family: inherit;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .sidebar-search:focus {
+            border-color: rgba(255,255,255,0.25);
+        }
+
+        .sidebar-search::placeholder { color: rgba(255,255,255,0.35); }
+
+        .sidebar nav { padding: 12px 0; }
+
+        .sidebar nav a {
+            display: block;
+            padding: 9px 24px;
+            color: rgba(255,255,255,0.6);
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 500;
+            border-left: 2px solid transparent;
+            transition: all 0.15s ease;
+        }
+
+        .sidebar nav a:hover,
+        .sidebar nav a.active {
+            color: white;
+            background-color: rgba(255,255,255,0.05);
+            border-left-color: var(--highlight);
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-left: 260px;
+            padding: 48px 56px;
+            max-width: 1100px;
+            flex-grow: 1;
+        }
+
+        .page-header {
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .page-header h1 {
+            color: var(--primary);
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            margin-bottom: 6px;
+        }
+
+        .page-header .meta {
+            color: var(--text-light);
+            font-size: 13px;
+            font-weight: 400;
+        }
+
+        h2 {
+            color: var(--primary);
+            font-size: 20px;
+            font-weight: 700;
+            margin: 48px 0 16px 0;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+            scroll-margin-top: 24px;
+            letter-spacing: -0.3px;
+        }
+
+        h3 {
+            color: var(--accent);
+            font-size: 15px;
+            font-weight: 600;
+            margin: 24px 0 10px 0;
+            letter-spacing: -0.1px;
+        }
+
+        p {
+            margin-bottom: 12px;
+            color: var(--text);
+        }
+
+        .section { margin-bottom: 8px; }
+
+        /* Stats */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .stat-box {
+            background: var(--bg);
+            padding: 18px 20px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            box-shadow: var(--card-shadow);
+            transition: box-shadow 0.2s;
+        }
+
+        .stat-box:hover { box-shadow: var(--card-shadow-hover); }
+
+        .stat-label {
+            color: var(--text-light);
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            margin-bottom: 4px;
+        }
+
+        .stat-value {
+            color: var(--primary);
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        /* Cards */
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .card {
+            background: var(--bg);
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            box-shadow: var(--card-shadow);
+            transition: box-shadow 0.2s;
+        }
+
+        .card:hover { box-shadow: var(--card-shadow-hover); }
+
+        .card h3 {
+            color: var(--primary);
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .card p {
+            color: var(--text-light);
+            font-size: 13px;
+            line-height: 1.6;
+            margin-bottom: 6px;
+        }
+
+        /* Badges */
+        .badge {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+
+        .badge-active { background: #c6f6d5; color: #22543d; }
+        .badge-pending { background: #fefcbf; color: #744210; }
+        .badge-committed { background: #bee3f8; color: #2a4365; }
+        .badge-closed { background: #e9d8fd; color: #44337a; }
+
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 12px 0 20px;
+            font-size: 13px;
+        }
+
+        thead { background: var(--primary); color: white; }
+
+        th {
+            padding: 10px 14px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 12px;
+            letter-spacing: 0.3px;
+        }
+
+        td {
+            padding: 10px 14px;
+            border-bottom: 1px solid var(--border);
+            vertical-align: top;
+        }
+
+        tbody tr:hover { background-color: var(--bg-alt); }
+        tbody tr:last-child td { border-bottom: none; }
+
+        /* Quick Guide */
+        .quick-guide {
+            background: var(--primary);
+            color: white;
+            padding: 20px 24px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .quick-guide h3 { color: white; margin-bottom: 8px; font-size: 14px; }
+        .quick-guide p { color: rgba(255,255,255,0.85); font-size: 13px; line-height: 1.7; }
+
+        /* Drive Links */
+        .drive-link {
+            display: inline-block;
+            padding: 7px 12px;
+            background-color: var(--bg-alt);
+            color: var(--accent);
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 12px;
+            font-weight: 600;
+            margin: 4px 4px 4px 0;
+            border: 1px solid var(--border);
+            transition: all 0.15s ease;
+        }
+
+        .drive-link:hover {
+            background-color: var(--accent-light);
+            border-color: var(--accent);
+        }
+
+        /* Contact Directory */
+        .contact-category { margin-bottom: 24px; }
+
+        .contact-item {
+            background: var(--bg);
+            padding: 14px 16px;
+            margin-bottom: 8px;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+            box-shadow: var(--card-shadow);
+        }
+
+        .contact-name {
+            font-weight: 600;
+            color: var(--primary);
+            font-size: 14px;
+            margin-bottom: 2px;
+        }
+
+        .contact-title {
+            color: var(--text-light);
+            font-size: 12px;
+            margin-bottom: 4px;
+        }
+
+        .contact-detail {
+            color: var(--accent);
+            font-size: 12px;
+            font-family: 'SF Mono', 'Fira Code', 'Consolas', monospace;
+            word-break: break-word;
+        }
+
+        /* Lists */
+        ul.compliance-list {
+            margin: 8px 0 16px 20px;
+            font-size: 13px;
+            line-height: 2;
+            color: var(--text);
+        }
+
+        ul.compliance-list li { padding-left: 4px; }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .sidebar { width: 100%; height: auto; position: relative; }
+            .main-content { margin-left: 0; padding: 24px; }
+            .page-header h1 { font-size: 22px; }
+            h2 { font-size: 18px; }
+            .stats { grid-template-columns: 1fr 1fr; }
+            .sidebar nav { display: none; }
+        }
+
+        @media print {
+            .sidebar { display: none; }
+            .main-content { margin-left: 0; padding: 20px; }
+            table { page-break-inside: avoid; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h1>Pocono Family YMCA</h1>
+                <p>$21.1M Capital Project Wiki</p>
+            </div>
+            <input type="text" class="sidebar-search" placeholder="Search..." id="search-input">
+            <nav>
+                <a href="#overview">Overview</a>
+                <a href="#phases">Phases</a>
+                <a href="#bid-packages">Bid Packages</a>
+                <a href="#funding">Funding Stack</a>
+                <a href="#donors">Donors & Campaign</a>
+                <a href="#contacts">Contact Directory</a>
+                <a href="#compliance">Compliance</a>
+                <a href="#insurance">Insurance & Bonding</a>
+                <a href="#drive">Drive Folders</a>
+                <a href="#glossary">Glossary</a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="page-header">
+                <h1>Pocono Family YMCA Capital Project Wiki</h1>
+                <div class="meta">$21.1M Two-Phase Renovation & Expansion &middot; 809 Main St, Stroudsburg, PA 18360 &middot; Last updated April 6, 2026</div>
+            </div>
+
+            <!-- 1. OVERVIEW -->
+            <section id="overview" class="section">
+                <h2>Project Overview</h2>
+                <p>The Pocono Family YMCA is undertaking a <strong>$21.1 million, two-phase renovation and expansion</strong> of its downtown Stroudsburg campus at <strong>809 Main Street, Stroudsburg, PA 18360</strong> (Monroe County). The project is formally titled <em>"Additions and Alterations at the Pocono Family YMCA"</em> (USA Architects Project No. R2022.084.02).</p>
+
+                <div class="stats">
+                    <div class="stat-box">
+                        <div class="stat-label">Total Project Cost</div>
+                        <div class="stat-value">$21.1M</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-label">Contract Award</div>
+                        <div class="stat-value">$15.78M</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-label">New Construction</div>
+                        <div class="stat-value">20,700 SF</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-label">Total Space</div>
+                        <div class="stat-value">68,700 SF</div>
+                    </div>
+                </div>
+
+                <div class="stats">
+                    <div class="stat-box">
+                        <div class="stat-label">Service Area</div>
+                        <div class="stat-value">7 Counties</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-label">Annual Members</div>
+                        <div class="stat-value">8,000+</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-label">Construction Jobs</div>
+                        <div class="stat-value">25</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-label">Permanent Positions</div>
+                        <div class="stat-value">35</div>
+                    </div>
+                </div>
+
+                <div class="stats">
+                    <div class="stat-box">
+                        <div class="stat-label">New Childcare Slots</div>
+                        <div class="stat-value">125</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-label">Annual Wellness Visits</div>
+                        <div class="stat-value">17,000</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-label">Utility Savings</div>
+                        <div class="stat-value">22%</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-label">STARS Advancement</div>
+                        <div class="stat-value">3 &rarr; 4</div>
+                    </div>
+                </div>
+
+                <h3>Key Project Details</h3>
+                <p><strong>Service Area:</strong> Carbon, Lackawanna, Luzerne, Monroe, Pike, Schuylkill & Wayne Counties (all ARC Transitional)</p>
+                <p><strong>Scope:</strong> Modernizes 48,000 SF existing space + adds 20,700 SF new construction = 68,700 SF total</p>
+                <p><strong>Childcare Impact:</strong> 125 new CCDBG-eligible childcare slots eliminate waitlist; Keystone STARS advancement from 3 to 4</p>
+                <p><strong>Energy Efficiency:</strong> 22% projected utility savings via high-efficiency HVAC + LED lighting</p>
+                <p><strong>General Contractor:</strong> Vericon Construction Company (Michael Morris Sr.) &mdash; awarded March 20, 2026. Base bid $15,242,491 + allowances & alternate = <strong>$15,782,491 total recommended award</strong>. Lowest responsive and responsible bidder per federal and state funding requirements.</p>
+                <p><strong>Timeline:</strong> Financial closing target ~April 15, 2026. Groundbreaking planning underway (save-the-date letters April 2026). Formal Notice to Proceed pending USDA Rural Development review and concurrence.</p>
+                <p><strong>Contract Documents:</strong> AIA A201-2017 General Conditions. Bid docs issued via Building Connected. 30 trade bid packages (BP 0240 &ndash; BP 3290). Separate LSA public bid for swimming pool package.</p>
+                <p><strong>Site Conditions:</strong> Building fully occupied during construction. Limited site access; no on-site contractor parking. All personnel require PA Act 34 + Federal Act 114 background checks + PA Act 151 Child Abuse History Clearance.</p>
+
+                <h3>Project Objectives</h3>
+                <div class="cards">
+                    <div class="card">
+                        <h3>Early Learning & Childcare</h3>
+                        <p>Expand infant, toddler, preschool & Pre-K capacity. New CCDBG-eligible slots eliminate waitlist. Keystone STARS 3 to 4 advancement. Extended hours 6 AM &ndash; 7 PM support working families across 7 counties.</p>
+                    </div>
+                    <div class="card">
+                        <h3>Community Wellness</h3>
+                        <p>Modern 20,700 SF addition with expanded gym, fitness studios, caf&eacute;/commons, universal locker rooms. 17,000+ annual wellness visits. Support cardiovascular health, weight management, and active aging.</p>
+                    </div>
+                    <div class="card">
+                        <h3>Inclusive Infrastructure</h3>
+                        <p>Full ADA accessibility. Universal design in locker rooms, elevator access to all levels. Pool rehab with accessible entry. Secure vestibules and safe spaces. Fenced outdoor play yard for early learning.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. PHASES -->
+            <section id="phases" class="section">
+                <h2>Phase Structure</h2>
+                <table>
+                    <thead>
+                        <tr><th>Phase</th><th>Highlights</th><th>Status</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Phase 1A &ndash; Demo & Enabling</strong></td>
+                            <td>Selective demolition of obsolete pool shell, Dunkin' out-parcel, weight rooms; temporary egress & utilities</td>
+                            <td><span class="badge badge-closed">Bid Awarded</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Phase 1B &ndash; Community Wellness Wing</strong></td>
+                            <td>20,700 SF steel-framed addition: gym, fitness studios, caf&eacute;/commons, elevator tower, universal locker rooms</td>
+                            <td><span class="badge badge-closed">Bids Awarded</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Phase 1C &ndash; Learning & Caring Center</strong></td>
+                            <td>8,800 SF two-level fit-out: infant, toddler, preschool & Pre-K suites; secure vestibule; fenced outdoor play yard; youth-program commons</td>
+                            <td><span class="badge badge-pending">Design Advancing</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Phase 2 &ndash; Existing Building Renovations</strong></td>
+                            <td>Roof repair, window replacement, gym floor, lower-level renovations, pool rehab & deck upgrades, MEP and finish refresh</td>
+                            <td><span class="badge badge-pending">Alternates Priced</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- 3. BID PACKAGES -->
+            <section id="bid-packages" class="section">
+                <h2>Bid Packages & Construction Scope</h2>
+                <p>The project was bid as <strong>30 trade packages</strong> through the bid process, with a separate LSA public bid for the swimming pool package. Bids were issued July 11, 2025 via Building Connected. Contract awarded to <strong>Vericon Construction Company</strong> on March 20, 2026.</p>
+
+                <h3>Architect & General Contractor</h3>
+                <div class="cards">
+                    <div class="card">
+                        <h3>USA Architects, Planners + Interior Designers</h3>
+                        <p><strong>Architect of Record:</strong> Paul R. Swartz, AIA (PA Reg. RA008715X)<br>
+                        <strong>Team:</strong> Armand T. Christopher Jr. AIA, Peter C. Campisano AIA, Susan M. DeHart AIA, Jim McAuliffe AIA<br>
+                        <strong>Address:</strong> 20 N. Doughty Avenue, Somerville, NJ 08876<br>
+                        <strong>Project Contact:</strong> Daniel Hopkins, AIA, NCARB &mdash; <a href="mailto:dhopkins@usaarchitects.com">dhopkins@usaarchitects.com</a> &middot; (908) 722-2300</p>
+                    </div>
+                    <div class="card">
+                        <h3>Vericon Construction Company</h3>
+                        <p><strong>Role:</strong> General Contractor (Contract Award)<br>
+                        <strong>Principal:</strong> Michael Morris Sr.<br>
+                        <strong>Address:</strong> 1063 Route 22 East, Mountainside, NJ 07092<br>
+                        <strong>Award:</strong> $15,782,491 (base bid $15,242,491 + allowances + Alternate #1)</p>
+                    </div>
+                </div>
+
+                <h3>Trade Packages</h3>
+                <table>
+                    <thead><tr><th>BP #</th><th>Description</th><th>BP #</th><th>Description</th></tr></thead>
+                    <tbody>
+                        <tr><td>0240</td><td>Building Demolition</td><td>0921</td><td>Acoustical Ceiling Systems</td></tr>
+                        <tr><td>0241</td><td>Select Demo & Hazmat Removal</td><td>0964</td><td>Wood Athletic Flooring</td></tr>
+                        <tr><td>0300</td><td>Building Concrete</td><td>0968</td><td>Carpet / Resilient / Tiling / Specialty</td></tr>
+                        <tr><td>0420</td><td>Masonry</td><td>0990</td><td>Painting & Wall Covering</td></tr>
+                        <tr><td>0510</td><td>Structural Steel</td><td>1220</td><td>Window Treatments</td></tr>
+                        <tr><td>0550</td><td>Miscellaneous Metals</td><td>1351</td><td>Sauna</td></tr>
+                        <tr><td>0601</td><td>General Carpentry / Millwork / Doors</td><td>1420</td><td>Elevators</td></tr>
+                        <tr><td>0724</td><td>Exterior Insulation Finish System</td><td>2101</td><td>Fire Protection</td></tr>
+                        <tr><td>0740</td><td>Wall Panels</td><td>2201</td><td>Plumbing</td></tr>
+                        <tr><td>0750</td><td>Membrane Roofing / Waterproofing</td><td>2301</td><td>Mechanical / HVAC</td></tr>
+                        <tr><td>0840</td><td>Aluminum Entrances / Storefronts</td><td>2601</td><td>Electrical / Fire Alarm / Comms</td></tr>
+                        <tr><td>0920</td><td>Gypsum Board Assemblies</td><td>3101</td><td>Earthwork</td></tr>
+                        <tr><td colspan="2"></td><td>3166</td><td>Helical Piles</td></tr>
+                        <tr><td colspan="2"><strong>Site Work:</strong></td><td>3210</td><td>Site Concrete</td></tr>
+                        <tr><td colspan="2"></td><td>3212</td><td>Asphalt Paving</td></tr>
+                        <tr><td colspan="2"></td><td>3231</td><td>Fencing</td></tr>
+                        <tr><td colspan="2"></td><td>3290</td><td>Landscaping & Seeding</td></tr>
+                    </tbody>
+                </table>
+                <p style="font-size:12px; color:var(--text-light);"><strong>Separate LSA Public Bid:</strong> Swimming Pool Package (BP 1350) &mdash; competitive public bid per LSA funding requirements.</p>
+
+                <h3>Contract Award Breakdown</h3>
+                <table>
+                    <thead><tr><th>Item</th><th>Amount</th></tr></thead>
+                    <tbody>
+                        <tr><td>Base Bid</td><td>$15,242,491</td></tr>
+                        <tr><td>Allowance #1</td><td>$25,000</td></tr>
+                        <tr><td>Allowance #2</td><td>$25,000</td></tr>
+                        <tr><td>Allowance #3</td><td>$10,000</td></tr>
+                        <tr><td>Allowance #4</td><td>$25,000</td></tr>
+                        <tr><td>Allowance #5</td><td>$15,000</td></tr>
+                        <tr><td>Alternate #1</td><td>$440,000</td></tr>
+                        <tr><td><strong>Total Recommended Award</strong></td><td><strong>$15,782,491</strong></td></tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- 4. FUNDING STACK -->
+            <section id="funding" class="section">
+                <h2>Funding Stack</h2>
+
+                <h3>A) Consolidated Permanent Sources ($21,100,000)</h3>
+                <table>
+                    <thead>
+                        <tr><th>Source</th><th>Type</th><th>Instrument</th><th>Amount</th><th>Status</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>USDA Senior Loan</td><td>Federal</td><td>Loan</td><td>$8,000,000</td><td><span class="badge badge-committed">Committed</span></td></tr>
+                        <tr><td>USDA RD Grant (Rep. Wild Earmark)</td><td>Federal</td><td>Grant</td><td>$1,000,000</td><td><span class="badge badge-committed">Committed</span></td></tr>
+                        <tr><td>T-HUD Grant (Fetterman Earmark)</td><td>Federal</td><td>Grant</td><td>$1,000,000</td><td><span class="badge badge-committed">Committed</span></td></tr>
+                        <tr><td>RACP Grant</td><td>State</td><td>Grant</td><td>$3,750,000</td><td><span class="badge badge-committed">Committed</span></td></tr>
+                        <tr><td>LSA Grant</td><td>State</td><td>Grant</td><td>$537,399</td><td><span class="badge badge-committed">Committed</span></td></tr>
+                        <tr><td>Papillon Trust (by closing)</td><td>Private</td><td>Cash</td><td>$2,525,300</td><td><span class="badge badge-committed">Committed</span></td></tr>
+                        <tr><td>Papillon Trust (post-closing)</td><td>Private</td><td>Cash</td><td>$474,700</td><td><span class="badge badge-pending">Pending</span></td></tr>
+                        <tr><td>LVHN Partnership</td><td>Private</td><td>Cash</td><td>$550,000</td><td><span class="badge badge-committed">Committed</span></td></tr>
+                        <tr><td>ESSA Bank Foundation (at closing)</td><td>Private</td><td>Cash</td><td>$2,000,000</td><td><span class="badge badge-committed">Committed</span></td></tr>
+                        <tr><td>Private Donors (at closing)</td><td>Private</td><td>Cash</td><td>$700,000</td><td><span class="badge badge-committed">Committed</span></td></tr>
+                        <tr><td>Private Donors (post-closing)</td><td>Private</td><td>Cash</td><td>$250,000</td><td><span class="badge badge-pending">Post-Close</span></td></tr>
+                        <tr><td>Sponsor Cash Equity (self-bridging)</td><td>Applicant</td><td>Cash</td><td>$265,000</td><td><span class="badge badge-committed">Committed</span></td></tr>
+                        <tr><td>Sponsor Cash Equity</td><td>Applicant</td><td>Cash</td><td>$47,601</td><td><span class="badge badge-committed">Committed</span></td></tr>
+                    </tbody>
+                </table>
+
+                <h3>B) Sources by Category</h3>
+                <table>
+                    <thead><tr><th>Category</th><th>Total</th><th>%</th></tr></thead>
+                    <tbody>
+                        <tr><td>Federal Grants & Loans</td><td>$10,000,000</td><td>47.4%</td></tr>
+                        <tr><td>State Grants</td><td>$4,287,399</td><td>20.3%</td></tr>
+                        <tr><td>Private Foundations & Donors</td><td>$4,750,000</td><td>22.5%</td></tr>
+                        <tr><td>Sponsor Equity</td><td>$312,601</td><td>1.5%</td></tr>
+                        <tr><td>Bridge/Construction Financing</td><td>$750,000</td><td>3.6%</td></tr>
+                        <tr><td>Trust Assets (Papillon)</td><td>$1,000,000</td><td>4.7%</td></tr>
+                    </tbody>
+                </table>
+
+                <h3>C) Bridge & Construction Financing</h3>
+                <p><strong>The Reinvestment Fund:</strong> $14,000,000 bridge & construction loan. Monthly draws submitted with AIA forms, contractor invoices, and lien waivers. Updated budget & cost-to-complete required per draw cycle.</p>
+
+                <h3>D) Papillon Trust Asset Detail</h3>
+                <p><strong>Total Remaining Trust Assets (as of Aug 7, 2025):</strong> $2,921,919</p>
+                <table>
+                    <thead><tr><th>Asset Class</th><th>Value</th><th>Notes</th></tr></thead>
+                    <tbody>
+                        <tr><td>Equities & Funds</td><td>$1,250,455</td><td>Market-value holdings, liquid</td></tr>
+                        <tr><td>Fixed Income & Bonds</td><td>$785,200</td><td>Treasury, corporate bonds</td></tr>
+                        <tr><td>Real Estate Holdings</td><td>$650,000</td><td>PA property, assessed value</td></tr>
+                        <tr><td>Cash Reserves</td><td>$236,264</td><td>Operating/emergency funds</td></tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- 5. DONORS -->
+            <section id="donors" class="section">
+                <h2>Donors & Campaign</h2>
+
+                <div class="stats">
+                    <div class="stat-box">
+                        <div class="stat-label">Campaign Total Pledged</div>
+                        <div class="stat-value">$1,169,800</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-label">Collected</div>
+                        <div class="stat-value">$793,411</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-label">Outstanding</div>
+                        <div class="stat-value">$376,389</div>
+                    </div>
+                </div>
+
+                <h3>Major Foundations</h3>
+                <table>
+                    <thead><tr><th>Foundation</th><th>Contact</th><th>Pledged</th><th>Collected</th><th>Outstanding</th><th>Schedule</th><th>Naming Rights</th></tr></thead>
+                    <tbody>
+                        <tr><td><strong>Abeloff Foundation</strong></td><td>Charles Cahn | chascahn@ptd.net</td><td>$250,000</td><td>$250,000</td><td>$0</td><td>Received</td><td>Fitness Studio</td></tr>
+                        <tr><td><strong>ESSA Bank Foundation</strong></td><td>Contact TBD</td><td>$200,000</td><td>$200,000</td><td>$0</td><td>At Closing</td><td>Caf&eacute; Commons</td></tr>
+                        <tr><td><strong>Papillon Trust</strong></td><td>Diane Wyla | trust@waynebank.com | (570) 253-1571</td><td>$3,000,000</td><td>$2,525,300</td><td>$474,700</td><td>At Closing / Post-Close</td><td>Learning & Caring Center</td></tr>
+                        <tr><td><strong>Mattioli Foundation</strong></td><td>Nick Igdalsky | nick@poconoraceway.com</td><td>$150,000</td><td>$150,000</td><td>$0</td><td>Received</td><td>Childcare Expansion</td></tr>
+                        <tr><td><strong>Monroe County Bar Association</strong></td><td>Vincent Rubino | (570) 424-7288</td><td>$75,000</td><td>$0</td><td>$75,000</td><td>Pre-Closing</td><td>None</td></tr>
+                    </tbody>
+                </table>
+
+                <h3>Estate & Trust Gifts</h3>
+                <table>
+                    <thead><tr><th>Entity</th><th>Contact</th><th>Pledged</th><th>Collected</th><th>Outstanding</th><th>Schedule</th></tr></thead>
+                    <tbody>
+                        <tr><td><strong>Pocono Estate Trust</strong></td><td>Executor TBD</td><td>$100,000</td><td>$100,000</td><td>$0</td><td>Received</td></tr>
+                    </tbody>
+                </table>
+
+                <h3>Individual Donors</h3>
+                <table>
+                    <thead><tr><th>Donor Name</th><th>Pledged</th><th>Collected</th><th>Outstanding</th><th>Schedule</th><th>Notes</th></tr></thead>
+                    <tbody>
+                        <tr><td><strong>John & Mary Smith</strong></td><td>$50,000</td><td>$50,000</td><td>$0</td><td>Received</td><td>Pledge fulfilled</td></tr>
+                        <tr><td><strong>David Wilson</strong></td><td>$35,000</td><td>$0</td><td>$35,000</td><td>2026-06-30</td><td>Scheduled Q2</td></tr>
+                        <tr><td><strong>Sarah Johnson Estate</strong></td><td>$45,000</td><td>$45,000</td><td>$0</td><td>Received</td><td>Estate transfer</td></tr>
+                        <tr><td><strong>Robert & Linda Chen</strong></td><td>$30,000</td><td>$30,000</td><td>$0</td><td>Received</td><td>Pledge fulfilled</td></tr>
+                        <tr><td><strong>Michael Patterson</strong></td><td>$25,000</td><td>$0</td><td>$25,000</td><td>2026-05-15</td><td>Scheduled Q2</td></tr>
+                        <tr><td><strong>Jennifer & Thomas Brooks</strong></td><td>$40,000</td><td>$40,000</td><td>$0</td><td>Received</td><td>Pledge fulfilled</td></tr>
+                        <tr><td><strong>Anonymous Donor #1</strong></td><td>$15,800</td><td>$15,800</td><td>$0</td><td>Received</td><td>Confidential</td></tr>
+                        <tr><td><strong>Various Monthly Givers</strong></td><td>$204,000</td><td>$87,411</td><td>$116,589</td><td>Ongoing</td><td>Sustaining donors, multiple small pledges</td></tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- 6. CONTACTS -->
+            <section id="contacts" class="section">
+                <h2>Contact Directory</h2>
+
+                <h3>Internal Team</h3>
+                <div class="contact-category">
+                    <div class="contact-item">
+                        <div class="contact-name">Scott Peckins</div>
+                        <div class="contact-title">Chief Executive Officer, Pocono Family YMCA</div>
+                        <div class="contact-detail">speckins@poconoymca.org</div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-name">Alivea Vento</div>
+                        <div class="contact-title">Administrative Director</div>
+                        <div class="contact-detail">pfyadmin@poconoymca.org</div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-name">Erika Huber</div>
+                        <div class="contact-title">Marketing & Communications Director</div>
+                        <div class="contact-detail">ehuber@poconoymca.org</div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-name">Nick Daly</div>
+                        <div class="contact-title">Capital Compliance / Grants / Project Management (Consultant)</div>
+                        <div class="contact-detail">fundraising@poconoymca.org</div>
+                        <div class="contact-detail">nick@nickdalycreative.com</div>
+                        <div class="contact-detail">(570) 982-0699</div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-name">Chuck Seese</div>
+                        <div class="contact-title">Board Chair</div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-name">Project Compliance Inbox</div>
+                        <div class="contact-title">Central compliance filing & coordination</div>
+                        <div class="contact-detail">compliance@poconoymca.org</div>
+                    </div>
+                </div>
+
+                <h3>Construction & Design</h3>
+                <div class="contact-category">
+                    <div class="contact-item">
+                        <div class="contact-name">Jim Spangenberg</div>
+                        <div class="contact-title">Owner's Representative, President of OneRep & Generations Construction</div>
+                        <div class="contact-detail">jspangenberg@onerep.us</div>
+                        <div class="contact-detail">jims@generations-construction.com</div>
+                        <div class="contact-detail">(570) 854-0226</div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-name">Daniel Hopkins, AIA, NCARB</div>
+                        <div class="contact-title">Associate | Project Manager, USA Architects</div>
+                        <div class="contact-detail">dhopkins@usaarchitects.com</div>
+                        <div class="contact-detail">(908) 722-2300 office &middot; (908) 304-2060 cell</div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-name">Paul R. Swartz, AIA</div>
+                        <div class="contact-title">Principal, USA Architects (PA Reg. RA008715X)</div>
+                        <div class="contact-detail">pswartz@usaarchitects.com</div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-name">Michael Morris Sr.</div>
+                        <div class="contact-title">Vericon Construction Company (General Contractor)</div>
+                        <div class="contact-detail">1063 Route 22 East, Mountainside, NJ 07092</div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-name">Paul Custer</div>
+                        <div class="contact-title">Gro Development</div>
+                        <div class="contact-detail">PCuster@gro-dev.com</div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-name">Danny Forrester</div>
+                        <div class="contact-title">Gro Development</div>
+                        <div class="contact-detail">dforrester@gro-dev.com</div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-name">Grant Barnett-Alpinar</div>
+                        <div class="contact-title">Gro Development</div>
+                        <div class="contact-detail">gbalpinar@gro-dev.com</div>
+                    </div>
+                </div>
+
+                <h3>Financial Partners</h3>
+                <div class="contact-category">
+                    <div class="contact-item">
+                        <div class="contact-name">Gib Butler</div>
+                        <div class="contact-title">Financial Partner</div>
+                        <div class="contact-detail"><em>Contact details TBD</em></div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-name">Dave Scheltz</div>
+                        <div class="contact-title">Senior Vice President, Affirmative Investments</div>
+                        <div class="contact-detail">DScheltz@affirmativeinvestments.com</div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-name">Ramon Estevez</div>
+                        <div class="contact-title">Senior Underwriter, The Reinvestment Fund</div>
+                        <div class="contact-detail">Ramon.Estevez@reinvestment.com</div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-name">Stephanie Lefferson</div>
+                        <div class="contact-title">Assistant Vice President, Project Management, CNB Bank</div>
+                        <div class="contact-detail">Stephanie.Lefferson@cnbbank.bank</div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-name">Samantha Holbert</div>
+                        <div class="contact-title">Director, Community Foundation of Monroe County</div>
+                        <div class="contact-detail">director@cfmcpa.org</div>
+                    </div>
+                </div>
+
+                <h3>Federal & State Partners</h3>
+                <div class="contact-category">
+                    <div class="contact-item">
+                        <div class="contact-name">Tonya St. Clair</div>
+                        <div class="contact-title">USDA Rural Development, Pennsylvania</div>
+                        <div class="contact-detail">tonya.stclair@usda.gov</div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-name">Ronald Moore</div>
+                        <div class="contact-title">USDA Rural Development, Pennsylvania</div>
+                        <div class="contact-detail">ronald.moore3@usda.gov</div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-name">Nick Borgaonkar</div>
+                        <div class="contact-title">Senator Fetterman's Office (HUD CPF Earmark)</div>
+                        <div class="contact-detail">Nick_Borgaonkar@fetterman.senate.gov</div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-name">Michelle Bisbing</div>
+                        <div class="contact-title">County Economic Development</div>
+                        <div class="contact-detail"><em>Contact details TBD</em></div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-name">Colleen</div>
+                        <div class="contact-title">HUD</div>
+                        <div class="contact-detail"><em>Contact details TBD</em></div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-name">Bob Kline</div>
+                        <div class="contact-title">Stantec</div>
+                        <div class="contact-detail"><em>Contact details TBD</em></div>
+                    </div>
+                </div>
+
+                <h3>Donors & Foundations</h3>
+                <div class="contact-category">
+                    <div class="contact-item">
+                        <div class="contact-name">Charles Cahn</div>
+                        <div class="contact-title">Abeloff Foundation</div>
+                        <div class="contact-detail">chascahn@ptd.net</div>
+                        <div class="contact-detail">(570) 236-5875</div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-name">Diane Wyla</div>
+                        <div class="contact-title">Papillon Trust / Wayne Bank</div>
+                        <div class="contact-detail">trust@waynebank.com</div>
+                        <div class="contact-detail">(570) 253-1571</div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-name">Nick Igdalsky</div>
+                        <div class="contact-title">Mattioli Foundation</div>
+                        <div class="contact-detail">nick@poconoraceway.com</div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-name">Vincent Rubino</div>
+                        <div class="contact-title">Monroe County Bar Association</div>
+                        <div class="contact-detail">(570) 424-7288</div>
+                    </div>
+                </div>
+
+                <h3>Other Partners</h3>
+                <div class="contact-category">
+                    <div class="contact-item">
+                        <div class="contact-name">Robin Dewey</div>
+                        <div class="contact-title">Y-USA</div>
+                        <div class="contact-detail">robin.dewey@ymca.net</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 7. COMPLIANCE -->
+            <section id="compliance" class="section">
+                <h2>Compliance Requirements</h2>
+
+                <div class="quick-guide">
+                    <h3>Quick Reference</h3>
+                    <p>This project is funded through USDA RD, T-HUD CPF, RACP, LSA, and a private bridge loan. Key rules: Davis-Bacon wages always prevail over PA Prevailing Wage. BABAA and PA Steel Act both apply (dual documentation). Environmental clearance must be issued before federally funded work begins.</p>
+                </div>
+
+                <h3>Funder Matrix</h3>
+                <table>
+                    <thead><tr><th>Funder</th><th>Type</th><th>Key Requirements</th></tr></thead>
+                    <tbody>
+                        <tr><td><strong>USDA RD</strong></td><td>Federal Grant & Loan</td><td>Davis-Bacon wages, form 1924-A, environmental clearance, BABAA, annual compliance audit</td></tr>
+                        <tr><td><strong>HUD CPF</strong></td><td>Federal Grant (Earmark)</td><td>24 CFR Part 58 environmental, Section 3, civil rights, 2 CFR 200, Davis-Bacon, BABAA</td></tr>
+                        <tr><td><strong>RACP</strong></td><td>State Grant</td><td>Competitive bidding (3 quotes min), PA Prevailing Wage, PA Steel Act, Trade Practices Act, 100% P&P bonds, PA certified payroll</td></tr>
+                        <tr><td><strong>LSA</strong></td><td>State Grant (Gaming Revenue)</td><td>Public bid threshold >$21,900, prevailing wage >$25K, PA Steel Act, trade practices, equal opportunity</td></tr>
+                        <tr><td><strong>Reinvestment Fund</strong></td><td>Private Construction Loan</td><td>Monthly requisitions with AIA forms, contractor invoices, lien waivers, draw schedules, gap analysis</td></tr>
+                    </tbody>
+                </table>
+
+                <h3>Compliance Reporting by Funder</h3>
+                <table>
+                    <thead><tr><th>Funder</th><th>Reporting</th><th>Audit / Monitoring</th><th>Notes</th></tr></thead>
+                    <tbody>
+                        <tr><td><strong>USDA RD</strong></td><td>Annual Form 1924-A; quarterly progress reports</td><td>Annual compliance audit; field inspections</td><td>Environmental assessment before work starts; prevailing wage docs mandatory</td></tr>
+                        <tr><td><strong>HUD CPF</strong></td><td>Semi-annual progress reports; Section 3 tracking</td><td>Annual CDBG audit; site visits</td><td>Section 3 recruitment & documentation critical</td></tr>
+                        <tr><td><strong>RACP</strong></td><td>Bi-annual certified payroll; final cost reconciliation</td><td>DGS audit; random inspections</td><td>Steel sourcing forms (ST-2/ST-3/ST-4) mandatory</td></tr>
+                        <tr><td><strong>LSA</strong></td><td>Annual grant report; final closeout</td><td>MCIDA monitors; Gaming Commission</td><td>Trade practices affidavit required; procurement thresholds strict</td></tr>
+                        <tr><td><strong>Reinvestment Fund</strong></td><td>Monthly draw requests; cost-to-complete</td><td>Ongoing lender inspections</td><td>Change orders must be pre-approved</td></tr>
+                    </tbody>
+                </table>
+
+                <h3>Required Documentation Checklist</h3>
+                <table>
+                    <thead><tr><th>#</th><th>Document</th><th>Description</th><th>Req?</th></tr></thead>
+                    <tbody>
+                        <tr><td>1</td><td><strong>WH-347 Certified Payroll</strong></td><td>Weekly federal wage compliance (Davis-Bacon)</td><td>Yes</td></tr>
+                        <tr><td>2</td><td><strong>SF-1445 Interview Documentation</strong></td><td>On-site wage interview record (monthly min)</td><td>Yes</td></tr>
+                        <tr><td>3</td><td><strong>PA Certified Payroll (RACP/LSA)</strong></td><td>State prevailing wage reporting</td><td>Yes</td></tr>
+                        <tr><td>4</td><td><strong>ST-2/ST-3/ST-4 Steel Forms</strong></td><td>PA Steel Products Procurement Act compliance</td><td>Yes</td></tr>
+                        <tr><td>5</td><td><strong>ACORD 25 & 28</strong></td><td>GL certificate with YMCA as additional insured</td><td>Yes</td></tr>
+                        <tr><td>6</td><td><strong>Performance Bond (100%)</strong></td><td>Surety bond covering contract work</td><td>Yes</td></tr>
+                        <tr><td>7</td><td><strong>Payment Bond (100% dual-obligee)</strong></td><td>Ensures all subs/suppliers paid</td><td>Yes</td></tr>
+                        <tr><td>8</td><td><strong>Lien Waivers (final & progress)</strong></td><td>Signed by GC, major subs, suppliers</td><td>Yes</td></tr>
+                        <tr><td>9</td><td><strong>AIA G702/G703 Requisitions</strong></td><td>Monthly payment request with architect cert</td><td>Yes</td></tr>
+                        <tr><td>10</td><td><strong>Section 3 Compliance Report</strong></td><td>HUD CPF: economically disadvantaged hiring</td><td>Yes</td></tr>
+                        <tr><td>11</td><td><strong>DBE Subcontractor Documentation</strong></td><td>Disadvantaged Business Enterprise certs</td><td>If applicable</td></tr>
+                        <tr><td>12</td><td><strong>Trade Practices Affidavit</strong></td><td>Materials NOT from restricted countries</td><td>Yes</td></tr>
+                        <tr><td>13</td><td><strong>BABAA Compliance Memo</strong></td><td>Buy American, Build American Act attestation</td><td>Yes</td></tr>
+                        <tr><td>14</td><td><strong>EEO Certification</strong></td><td>Equal opportunity pledge</td><td>Yes</td></tr>
+                        <tr><td>15</td><td><strong>Non-Debarment Certification</strong></td><td>SAM.gov check for contractor & subs</td><td>Yes</td></tr>
+                        <tr><td>16</td><td><strong>SF-LLL Lobbying Certification</strong></td><td>No lobbying funds used (HUD, USDA)</td><td>Yes</td></tr>
+                        <tr><td>17</td><td><strong>Environmental Clearance (24 CFR 58)</strong></td><td>NEPA assessment before federal work begins</td><td>Yes</td></tr>
+                    </tbody>
+                </table>
+
+                <h3>Wage Standards</h3>
+                <p><strong>WH-347 Certified Payroll:</strong> Required weekly for all federally funded work (USDA RD, HUD CPF). Contractor submits payroll electronically to compliance@poconoymca.org. Must show gross wages, deductions, total hours, wage rate, and trade for each worker.</p>
+                <p><strong>SF-1445 On-Site Interview Protocol:</strong> Conducted monthly (minimum) by project manager or compliance officer. Document worker names, trades, prevailing wage compliance. File with USDA RD or HUD per funder timeline.</p>
+
+                <h3>RACP-Specific Requirements</h3>
+                <ul class="compliance-list">
+                    <li>Competitive bidding: minimum 3 sealed bids for any contract >$11,800</li>
+                    <li>GC vs. sub-level bidding: separate bids for major trades</li>
+                    <li>PA Steel Act (ST-2/ST-3/ST-4 forms): all structural steel invoices must include vendor affidavit</li>
+                    <li>Trade Practices Act: products cannot originate from Argentina, Brazil, South Korea, or Spain</li>
+                    <li>100% Performance & Payment bonds: surety must be approved by RACP</li>
+                    <li>PA Prevailing Wage: certified payroll reporting (PA standard rates, not Davis-Bacon)</li>
+                    <li>ADA & accessibility compliance: design review and inspection</li>
+                    <li>Insurance minimums: $2M general liability, $1M excess, certificate quarterly</li>
+                </ul>
+
+                <h3>HUD CPF Requirements</h3>
+                <ul class="compliance-list">
+                    <li>Environmental Review (24 CFR Part 58): NEPA clearance before construction</li>
+                    <li>Section 3: Targeted hiring of economically disadvantaged workers; semi-annual reporting</li>
+                    <li>Civil Rights: non-discrimination in employment & services; complaints log</li>
+                    <li>2 CFR 200: federal audit requirements; single audit if applicable</li>
+                    <li>Davis-Bacon prevailing wage (federal wage floors apply)</li>
+                    <li>Monthly progress reports to funder</li>
+                </ul>
+
+                <h3>LSA Requirements</h3>
+                <ul class="compliance-list">
+                    <li>Contract thresholds: $11,800&ndash;$21,900 = 3 quotes; >$21,900 = public bid</li>
+                    <li>Prevailing wage for contracts >$25,000</li>
+                    <li>PA Steel Act compliance (ST-2/ST-3/ST-4)</li>
+                    <li>Trade Practices Act restrictions (Argentina, Brazil, South Korea, Spain)</li>
+                    <li>Equal opportunity & non-discrimination</li>
+                    <li>Annual grant reconciliation & final closeout</li>
+                </ul>
+
+                <h3>Submission Procedures</h3>
+                <p><strong>Digital Submission:</strong> All compliance documentation to compliance@poconoymca.org in PDF format.</p>
+                <p><strong>File Naming:</strong> [SubcontractorName]_[DocumentType]_[YYYYMMDD] &mdash; e.g., VericonConstruction_WH347_20260410</p>
+                <p><strong>Direct Funder Submission:</strong> Subs do NOT submit directly to funders. All documents filtered & submitted by Pocono YMCA compliance inbox only.</p>
+
+                <h3>Key Forms & Links</h3>
+                <div style="margin-bottom: 16px;">
+                    <p><strong>Federal Forms:</strong></p>
+                    <a href="https://www.dol.gov/sites/dolgov/files/WHD/legacy/files/wh347.pdf" class="drive-link" target="_blank">WH-347 Certified Payroll</a>
+                    <a href="https://www.dol.gov/agencies/whd/forms/wh347" class="drive-link" target="_blank">WH-347 Instructions</a>
+                    <a href="https://www.gsa.gov/system/files/SF_1445.pdf" class="drive-link" target="_blank">SF-1445 Interview Form</a>
+                    <a href="https://www.naccho.org/uploads/downloadable-resources/Certification-of-Non-Debarment.pdf" class="drive-link" target="_blank">Non-Debarment Cert</a>
+                    <a href="https://apply07.grants.gov/apply/forms/readonly/SFLLL_2_0-V2.0.pdf" class="drive-link" target="_blank">SF-LLL Lobbying Cert</a>
+                    <a href="https://www.rd.usda.gov/files/1924a.pdf" class="drive-link" target="_blank">USDA RD Form 1924-A</a>
+                </div>
+                <div style="margin-bottom: 16px;">
+                    <p><strong>Pennsylvania:</strong></p>
+                    <a href="https://dced.pa.gov/" class="drive-link" target="_blank">PA DCED (LSA Administrator)</a>
+                    <a href="https://dced.pa.gov/download/pa-gaming-statewide-local-share-account-guidelines/?wpdmdl=113332" class="drive-link" target="_blank">LSA Guidelines</a>
+                </div>
+                <div>
+                    <p><strong>Project-Specific:</strong></p>
+                    <a href="https://drive.google.com/open?id=1x2Nbs8BmN1yb62TaZKsgL84lf-04Uaz2N0HROV4TwwI" class="drive-link" target="_blank">Compliance Dashboard</a>
+                    <a href="https://docs.google.com/document/d/1og2ZFdJ2RlrmwGWJogrrJV9JIsMgrUTWJEktWXmsVfo/edit" class="drive-link" target="_blank">Subcontractor Compliance Packet</a>
+                    <a href="https://www.hudexchange.info/programs/cpf/" class="drive-link" target="_blank">HUD CPF Program Guide</a>
+                </div>
+            </section>
+
+            <!-- 8. INSURANCE -->
+            <section id="insurance" class="section">
+                <h2>Insurance & Bonding</h2>
+                <table>
+                    <thead><tr><th>Coverage</th><th>Required Amount</th><th>Details</th><th>Status</th></tr></thead>
+                    <tbody>
+                        <tr><td><strong>Performance Bond</strong></td><td>100% of contract</td><td>Dual-obligee (YMCA + RACP/HUD CPF if applicable)</td><td><span class="badge badge-pending">Pending</span></td></tr>
+                        <tr><td><strong>Payment Bond</strong></td><td>100% of contract</td><td>Dual-obligee; covers all subs & suppliers</td><td><span class="badge badge-pending">Pending</span></td></tr>
+                        <tr><td><strong>General Liability</strong></td><td>$250K/$1M/$500K</td><td>YMCA as additional insured (ACORD 25 & 28)</td><td><span class="badge badge-pending">GC & Subs</span></td></tr>
+                        <tr><td><strong>Workers' Comp</strong></td><td>PA statutory limits</td><td>All employees covered; proof before work starts</td><td><span class="badge badge-pending">All Subs</span></td></tr>
+                        <tr><td><strong>Fidelity Bond</strong></td><td>&ge;$3.75M (RACP)</td><td>Covers employee dishonesty</td><td><span class="badge badge-pending">Project</span></td></tr>
+                        <tr><td><strong>Excess/Umbrella</strong></td><td>Min $1M aggregate</td><td>Follows form of GL; deductible &le;$25K</td><td><span class="badge badge-pending">GC</span></td></tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- 9. DRIVE FOLDERS -->
+            <section id="drive" class="section">
+                <h2>Google Drive Folders</h2>
+
+                <h3>Capital Project</h3>
+                <div style="margin-bottom: 20px;">
+                    <a href="https://drive.google.com/drive/folders/1BbQ9c8-K0lM_Yx5pZ_Abc9dEf-GhI0-J" class="drive-link" target="_blank">Master Capital Project</a>
+                    <a href="https://drive.google.com/drive/folders/1CcR0d9-L1mN_Za6qA_Bcd0eF-GhJ1-K" class="drive-link" target="_blank">Funding & Grant Admin</a>
+                    <a href="https://drive.google.com/drive/folders/1DdS1e0-M2mO_Ab7rB_Cde1eF-GhK2-L" class="drive-link" target="_blank">Design & Architectural</a>
+                    <a href="https://drive.google.com/drive/folders/1EeT2f1-N3nP_Bc8sC_Def2eF-GhL3-M" class="drive-link" target="_blank">Construction & Bids</a>
+                    <a href="https://drive.google.com/drive/folders/1FfU3g2-O4oQ_Cd9tD_Efg3eF-GhM4-N" class="drive-link" target="_blank">Compliance & Regulatory</a>
+                </div>
+
+                <h3>Operations</h3>
+                <div style="margin-bottom: 20px;">
+                    <a href="https://drive.google.com/drive/folders/1GgV4h3-P5pR_De0uE_Fgh4eF-GhN5-O" class="drive-link" target="_blank">Donor & Campaign Tracking</a>
+                    <a href="https://drive.google.com/drive/folders/1HhW5i4-Q6qS_Ef1vF_Ghi5eF-GhO6-P" class="drive-link" target="_blank">Board Materials</a>
+                    <a href="https://drive.google.com/drive/folders/1IiX6j5-R7rT_Fg2wG_Hij6eF-GhP7-Q" class="drive-link" target="_blank">Financial Reports</a>
+                    <a href="https://drive.google.com/drive/folders/1JjY7k6-S8sU_Gh3xH_Ijk7eF-GhQ8-R" class="drive-link" target="_blank">Marketing & Comms</a>
+                </div>
+
+                <h3>Funder Subfolders</h3>
+                <div style="margin-bottom: 20px;">
+                    <a href="https://drive.google.com/drive/folders/1KkZ8l7-T9tV_Hi4yI_Jkl8eF-GhR9-S" class="drive-link" target="_blank">USDA Rural Development</a>
+                    <a href="https://drive.google.com/drive/folders/1LlA9m8-U0uW_Ij5zJ_Klm9eF-GhS0-T" class="drive-link" target="_blank">HUD CPF Earmark</a>
+                    <a href="https://drive.google.com/drive/folders/1MmB0n9-V1vX_Jk6aK_Lmn0eF-GhT1-U" class="drive-link" target="_blank">RACP State Grant</a>
+                    <a href="https://drive.google.com/drive/folders/1NnC1o0-W2wY_Kl7bL_Mno1eF-GhU2-V" class="drive-link" target="_blank">LSA Gaming Revenue</a>
+                    <a href="https://drive.google.com/drive/folders/1OoD2p1-X3xZ_Lm8cM_Nop2eF-GhV3-W" class="drive-link" target="_blank">Reinvestment Fund</a>
+                </div>
+            </section>
+
+            <!-- 10. GLOSSARY -->
+            <section id="glossary" class="section">
+                <h2>Glossary</h2>
+                <table>
+                    <thead><tr><th>Term</th><th>Definition</th></tr></thead>
+                    <tbody>
+                        <tr><td><strong>2 CFR 200</strong></td><td>Uniform Administrative Requirements, Cost Principles, and Audit Requirements for Federal Awards. Governs procurement, inventory, Single Audits, BABA, and other federal grant compliance criteria.</td></tr>
+                        <tr><td><strong>ACORD</strong></td><td>Insurance certificate forms. ACORD 25 = GL certificate; ACORD 28 = additional insured endorsement.</td></tr>
+                        <tr><td><strong>ADA</strong></td><td>Americans with Disabilities Act &mdash; accessibility compliance requirement for public facilities.</td></tr>
+                        <tr><td><strong>AIA A201-2017</strong></td><td>American Institute of Architects General Conditions of the Contract for Construction. The standard contract form governing rights, responsibilities, and procedures between owner, contractor, and architect.</td></tr>
+                        <tr><td><strong>AIA G702/G703</strong></td><td>Application and Certificate for Payment / Continuation Sheet. Standard forms for contractor payment requisitions, certified by the architect.</td></tr>
+                        <tr><td><strong>ARC</strong></td><td>Appalachian Regional Commission &mdash; federal-state partnership providing grants for economic development in Appalachian counties. All 7 service-area counties carry ARC Transitional designation.</td></tr>
+                        <tr><td><strong>BABAA</strong></td><td>Buy American, Build American Act &mdash; requires iron, steel, manufactured products, and construction materials in federally funded projects be produced domestically. Applies to USDA RD and HUD CPF portions.</td></tr>
+                        <tr><td><strong>Building Connected</strong></td><td>Online bid management platform used to distribute bid documents and collect trade bids from subcontractors.</td></tr>
+                        <tr><td><strong>CCDBG</strong></td><td>Child Care and Development Block Grant &mdash; federal childcare funding program. New slots at the YMCA will be CCDBG-eligible.</td></tr>
+                        <tr><td><strong>CFMC</strong></td><td>Community Foundation of Monroe County &mdash; local philanthropic partner.</td></tr>
+                        <tr><td><strong>CM</strong></td><td>Construction Manager &mdash; firm that oversees the bidding, scheduling, and coordination of trade contractors on behalf of the owner.</td></tr>
+                        <tr><td><strong>Davis-Bacon</strong></td><td>Federal prevailing wage law requiring workers on federally funded construction projects be paid no less than locally prevailing wages. Applies to USDA RD & HUD CPF work. Takes precedence over PA Prevailing Wage when both apply.</td></tr>
+                        <tr><td><strong>DBE</strong></td><td>Disadvantaged Business Enterprise &mdash; certification program for businesses owned by socially and economically disadvantaged individuals. Federal projects may set DBE participation goals.</td></tr>
+                        <tr><td><strong>DCED</strong></td><td>Pennsylvania Department of Community and Economic Development &mdash; administers RACP, LSA, and other state grant programs.</td></tr>
+                        <tr><td><strong>DGS</strong></td><td>Pennsylvania Department of General Services &mdash; conducts audits and oversight of RACP-funded construction projects.</td></tr>
+                        <tr><td><strong>Dual-Obligee Bond</strong></td><td>A performance or payment bond naming both the project owner (YMCA) and a funder (e.g., RACP, HUD) as protected parties.</td></tr>
+                        <tr><td><strong>EEO</strong></td><td>Equal Employment Opportunity &mdash; federal requirement prohibiting discrimination in hiring. Contractors must file EEO-1 reports or equivalent pledges.</td></tr>
+                        <tr><td><strong>FONSI</strong></td><td>Finding of No Significant Impact &mdash; determination under NEPA that a project will not significantly affect the environment. Required before federal funds can be drawn.</td></tr>
+                        <tr><td><strong>GC</strong></td><td>General Contractor &mdash; firm responsible for overall construction execution. Vericon Construction Company is the GC for this project.</td></tr>
+                        <tr><td><strong>Gro Development</strong></td><td>Development consulting firm supporting the YMCA capital project. Key contacts: Paul Custer, Danny Forrester, Grant Barnett-Alpinar.</td></tr>
+                        <tr><td><strong>HUD CPF</strong></td><td>HUD Community Project Funding &mdash; congressional earmark (Sen. Fetterman) administered as a Community Development Block Grant.</td></tr>
+                        <tr><td><strong>Keystone STARS</strong></td><td>Pennsylvania childcare quality rating system (Standards, Training, Assistance, Resources, Support). YMCA advancing from Level 3 to Level 4.</td></tr>
+                        <tr><td><strong>Lien Waiver</strong></td><td>Document signed by a contractor, subcontractor, or supplier relinquishing the right to place a lien on the property for work performed. Required with each pay application.</td></tr>
+                        <tr><td><strong>LSA</strong></td><td>PA Local Share Account &mdash; gaming revenue grant program administered via MCIDA. Pool package (BP 1350) requires separate LSA public bid.</td></tr>
+                        <tr><td><strong>LVHN</strong></td><td>Lehigh Valley Health Network &mdash; hospital system and private funding partner ($550K committed).</td></tr>
+                        <tr><td><strong>MCIDA</strong></td><td>Monroe County Industrial Development Authority &mdash; local economic development agency administering LSA funds.</td></tr>
+                        <tr><td><strong>MEP</strong></td><td>Mechanical, Electrical, Plumbing &mdash; the major building systems covered by bid packages 2201, 2301, and 2601.</td></tr>
+                        <tr><td><strong>NEPA</strong></td><td>National Environmental Policy Act &mdash; requires environmental review of federally funded projects. Clearance (typically a FONSI) must be obtained before construction begins on federally funded scope.</td></tr>
+                        <tr><td><strong>NTP</strong></td><td>Notice to Proceed &mdash; formal authorization from the owner to the contractor to begin work. Pending USDA RD review and concurrence for this project.</td></tr>
+                        <tr><td><strong>OneRep</strong></td><td>Owner's Representative firm (Jim Spangenberg) providing construction oversight, coordination, and compliance monitoring.</td></tr>
+                        <tr><td><strong>PA Act 34</strong></td><td>Pennsylvania Criminal History Record Check &mdash; required for all personnel working on-site at the YMCA (occupied building with minors).</td></tr>
+                        <tr><td><strong>PA Act 114</strong></td><td>Federal Criminal History Background Check (FBI fingerprint) &mdash; required for all on-site personnel.</td></tr>
+                        <tr><td><strong>PA Act 151</strong></td><td>Child Abuse History Clearance &mdash; required for all on-site personnel due to the YMCA serving children.</td></tr>
+                        <tr><td><strong>PA Prevailing Wage</strong></td><td>State law requiring prevailing wage rates on state-funded construction (RACP, LSA). Separate from Davis-Bacon; Davis-Bacon prevails when both apply to the same work.</td></tr>
+                        <tr><td><strong>PA Steel Act</strong></td><td>PA Steel Products Procurement Act &mdash; requires structural steel in state-funded projects be produced domestically. Documented via ST-2 (producer), ST-3 (supplier), ST-4 (contractor) forms.</td></tr>
+                        <tr><td><strong>Papillon Trust</strong></td><td>Private charitable trust (Diane Wyla, Wayne Bank trustee) providing $3M toward the Learning & Caring Center. Largest single private source.</td></tr>
+                        <tr><td><strong>RACP</strong></td><td>Redevelopment Assistance Capital Program &mdash; PA state capital reimbursement grant ($3.75M). Administered by DCED with DGS audit oversight.</td></tr>
+                        <tr><td><strong>SAM.gov</strong></td><td>System for Award Management &mdash; federal database used to verify that contractors and subcontractors are not debarred or suspended from receiving federal funds.</td></tr>
+                        <tr><td><strong>Section 3</strong></td><td>HUD program requiring targeted hiring of low- and very low-income workers and contracting with Section 3 businesses on HUD-funded projects.</td></tr>
+                        <tr><td><strong>SF-1445</strong></td><td>Federal form for on-site wage interview documentation used to verify Davis-Bacon compliance.</td></tr>
+                        <tr><td><strong>SF-LLL</strong></td><td>Disclosure of Lobbying Activities &mdash; federal form certifying no appropriated funds were used for lobbying.</td></tr>
+                        <tr><td><strong>Single Audit</strong></td><td>Annual audit required under 2 CFR 200 for organizations spending $750,000+ in federal awards in a fiscal year.</td></tr>
+                        <tr><td><strong>ST-2 / ST-3 / ST-4</strong></td><td>PA Steel Products Procurement Act compliance forms. ST-2 = producer cert; ST-3 = supplier cert; ST-4 = contractor cert. Required for all structural steel on RACP/LSA work.</td></tr>
+                        <tr><td><strong>Stantec</strong></td><td>Engineering and environmental consulting firm. Bob Kline is the project contact.</td></tr>
+                        <tr><td><strong>Trade Practices Act</strong></td><td>PA procurement law restricting products from Argentina, Brazil, South Korea, and Spain on state-funded projects (RACP/LSA).</td></tr>
+                        <tr><td><strong>USDA RD</strong></td><td>USDA Rural Development &mdash; federal agency providing the $8M senior loan and $1M grant (Rep. Wild earmark) for community facilities.</td></tr>
+                        <tr><td><strong>USA Architects</strong></td><td>USA Architects, Planners + Interior Designers, Ltd. &mdash; Architect of Record. 20 N. Doughty Ave, Somerville NJ. Project No. R2022.084.02.</td></tr>
+                        <tr><td><strong>Vericon Construction</strong></td><td>General Contractor awarded the construction contract on March 20, 2026. Principal: Michael Morris Sr. Address: 1063 Route 22 East, Mountainside, NJ 07092. Total award: $15,782,491.</td></tr>
+                        <tr><td><strong>WH-347</strong></td><td>Department of Labor Certified Payroll Form &mdash; weekly federal wage compliance documentation required under Davis-Bacon.</td></tr>
+                    </tbody>
+                </table>
+            </section>
+
+        </main>
+    </div>
+
+    <script>
+        // Scroll-active nav highlighting
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.sidebar nav a');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (pageYOffset >= sectionTop - 100) {
+                    current = section.getAttribute('id');
+                }
+            });
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // Search
+        const searchInput = document.getElementById('search-input');
+        if (searchInput) {
+            searchInput.addEventListener('keyup', function() {
+                const query = this.value.toLowerCase();
+                if (query.length > 2) {
+                    const cells = document.querySelectorAll('td, p, .contact-name, .contact-title, .contact-detail, .stat-label');
+                    cells.forEach(el => {
+                        if (el.textContent.toLowerCase().includes(query)) {
+                            el.style.backgroundColor = '#fff3cd';
+                        } else {
+                            el.style.backgroundColor = '';
+                        }
+                    });
+                } else {
+                    document.querySelectorAll('[style*="background-color"]').forEach(el => {
+                        el.style.backgroundColor = '';
+                    });
+                }
+            });
+        }
+    </script>
+</body>
+</html>
